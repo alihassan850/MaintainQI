@@ -1,9 +1,16 @@
 import React, { useState } from 'react';
+import { useNavigate } from 'react-router-dom';
 import { Link } from 'react-router-dom';
 import { Menu, X, ChevronRight, Star, Check } from 'lucide-react';
+import SignupPage from './SignupPage';
+import LoginPage from './LoginPage';
+import TechnicianLoginPage from '../technician-dashboard/TechnicianLoginPage';
+
 
 export default function LandingPage() {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const signupNavigate = useNavigate('/signup');
+  const loginNavigate = useNavigate('/login');
 
   // Navigation Component
   const Navigation = () => (
@@ -22,14 +29,25 @@ export default function LandingPage() {
           <div className="hidden md:flex gap-8 items-center">
             <a href="#home" className="text-gray-600 hover:text-gray-900">Home</a>
             <a href="#features" className="text-gray-600 hover:text-gray-900">Features</a>
-            <Link to="/technician-dashboard" className="text-gray-600 hover:text-gray-900">Technician Dashboard</Link>
-            <Link to="/user-dashboard" className="text-gray-600 hover:text-gray-900">User Dashboard</Link>
+            <Link to="/technician-login" className="text-gray-600 hover:text-gray-900">TMS</Link>
+            <Link to="/admin-dashboard" className="text-gray-600 hover:text-gray-900">Admin</Link>
           </div>
 
           {/* CTA Buttons */}
           <div className="hidden md:flex gap-3">
-            <button className="px-6 py-2 text-blue-600 font-semibold hover:text-blue-700">Sign Up</button>
-            <button className="px-6 py-2 bg-blue-600 text-white rounded-full font-semibold hover:bg-blue-700">Login</button>
+            <button 
+              className="px-6 py-2 text-blue-600 font-semibold hover:text-blue-700"
+              onClick={() => loginNavigate('/login')}
+            >
+              Login
+            </button>
+            
+            <button 
+               className="px-6 py-2 bg-blue-600 text-white rounded-full font-semibold hover:bg-blue-700"
+              onClick={() => signupNavigate('/signup')}
+            >
+              Sign Up
+            </button>
           </div>
 
           {/* Mobile Menu Button */}
@@ -46,8 +64,8 @@ export default function LandingPage() {
           <div className="md:hidden pb-4 border-t">
             <a href="#home" className="block py-2 text-gray-600">Home</a>
             <a href="#features" className="block py-2 text-gray-600">Features</a>
-            <Link to="/technician-dashboard" className="block py-2 text-gray-600">Technician Dashboard</Link>
-            <Link to="/user-dashboard" className="block py-2 text-gray-600">User Dashboard</Link>
+            <Link to="/technician-dashboard" className="block py-2 text-gray-600">TMS</Link>
+            <Link to="/admin-dashboard" className="block py-2 text-gray-600">Admin</Link>
             <div className="flex gap-3 mt-4">
               <button className="flex-1 px-4 py-2 text-blue-600 font-semibold border border-blue-600 rounded-lg">Sign Up</button>
               <button className="flex-1 px-4 py-2 bg-blue-600 text-white rounded-lg font-semibold">Login</button>
@@ -72,9 +90,10 @@ export default function LandingPage() {
               Scan. Report. Diagnose. Maintain. AI-powered management for schools, hospitals, offices, and large-scale facilities.
             </p>
             <div className="flex flex-col sm:flex-row gap-4">
-              <button className="bg-blue-600 text-white px-8 py-3 rounded-full font-semibold hover:bg-blue-700 transition">
-                Get Started Free
-              </button>
+              <Link to="/login" className="bg-blue-600 text-white px-8 py-3 rounded-full font-semibold hover:bg-blue-700 transition">
+              Get Started
+              </Link>
+                
               <button className="text-gray-700 px-8 py-3 font-semibold border border-gray-300 rounded-full hover:border-gray-400 transition">
                 Watch Demo
               </button>
